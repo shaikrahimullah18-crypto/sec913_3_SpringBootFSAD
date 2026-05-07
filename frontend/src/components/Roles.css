@@ -1,0 +1,365 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&display=swap');
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ── Keyframes ───────────────────────────────────────── */
+@keyframes sectionEntrance {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes accentShimmer {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes glowPulse {
+    0%, 100% { box-shadow: 0 0 0 1px rgba(0,160,255,0.14), 0 4px 24px rgba(0,100,200,0.12); }
+    50%       { box-shadow: 0 0 0 1px rgba(0,180,255,0.28), 0 4px 36px rgba(0,120,255,0.22); }
+}
+
+@keyframes buttonShine {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes spinnerRotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes msgSlide {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rowHover {
+    from { background: transparent; }
+    to   { background: rgba(0, 140, 255, 0.07); }
+}
+
+@keyframes checkPop {
+    0%   { transform: scale(1); }
+    50%  { transform: scale(1.18); }
+    100% { transform: scale(1); }
+}
+
+/* ── Page ────────────────────────────────────────────── */
+.roles-page {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    font-family: 'Cinzel', Georgia, serif;
+}
+
+/* ── Section card ────────────────────────────────────── */
+.rm-section {
+    background: rgba(0, 5, 22, 0.76);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(0, 140, 255, 0.20);
+    border-radius: 6px;
+    padding: 0;
+    overflow: hidden;
+    animation: sectionEntrance 0.55s cubic-bezier(0.22,1,0.36,1) both, glowPulse 5s ease-in-out infinite;
+}
+
+.rm-section:nth-child(1) { animation-delay: 0s,    0.2s; }
+.rm-section:nth-child(2) { animation-delay: 0.08s, 0.2s; }
+.rm-section:nth-child(3) { animation-delay: 0.16s, 0.2s; }
+
+/* shimmer top line */
+.rm-section::before {
+    content: '';
+    display: block;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #0055aa,
+        #00b4ff,
+        #f0c040,
+        #00b4ff,
+        #0055aa,
+        transparent
+    );
+    background-size: 200% auto;
+    animation: accentShimmer 4s linear infinite;
+}
+
+/* ── Section label ───────────────────────────────────── */
+.rm-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #7ec8ff, #f0c040, #7ec8ff);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: accentShimmer 5s linear infinite;
+    padding: 18px 24px 14px;
+    border-bottom: 1px solid rgba(0, 140, 255, 0.12);
+}
+
+/* ── Row ─────────────────────────────────────────────── */
+.rm-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 16px 24px;
+}
+
+/* ── Inputs ──────────────────────────────────────────── */
+.rm-input {
+    flex: 1;
+    min-width: 120px;
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 140, 255, 0.22);
+    border-radius: 4px;
+    color: #c8e8ff;
+    font-size: 13px;
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: 0.04em;
+    outline: none;
+    transition: border 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+.rm-input-sm {
+    flex: 0 0 100px;
+    min-width: 80px;
+}
+
+.rm-input::placeholder {
+    color: rgba(100, 160, 255, 0.28);
+    font-size: 12px;
+    letter-spacing: 0.03em;
+}
+
+.rm-input:focus {
+    border-color: rgba(0, 180, 255, 0.60);
+    background: rgba(0, 120, 255, 0.07);
+    box-shadow: 0 0 0 3px rgba(0, 140, 255, 0.12), 0 0 14px rgba(0, 140, 255, 0.14);
+}
+
+/* ── Select ──────────────────────────────────────────── */
+.rm-select {
+    flex: 1;
+    min-width: 160px;
+    padding: 10px 14px;
+    background: rgba(0, 5, 22, 0.85);
+    border: 1px solid rgba(0, 140, 255, 0.22);
+    border-radius: 4px;
+    color: #c8e8ff;
+    font-size: 13px;
+    font-family: 'Cinzel', Georgia, serif;
+    letter-spacing: 0.04em;
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+    transition: border 0.25s, box-shadow 0.25s;
+}
+
+.rm-select:focus {
+    border-color: rgba(0, 180, 255, 0.60);
+    box-shadow: 0 0 0 3px rgba(0, 140, 255, 0.12), 0 0 14px rgba(0, 140, 255, 0.14);
+}
+
+.rm-select option {
+    background: #000d24;
+    color: #c8e8ff;
+}
+
+/* ── Button ──────────────────────────────────────────── */
+.rm-btn {
+    padding: 10px 22px;
+    background: linear-gradient(
+        90deg,
+        #003a7a,
+        #0077cc,
+        #f0c040,
+        #0077cc,
+        #003a7a
+    );
+    background-size: 250% auto;
+    color: #e8f4ff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    border: 1px solid rgba(0, 180, 255, 0.35);
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Cinzel', Georgia, serif;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.25s, transform 0.1s;
+    box-shadow: 0 3px 16px rgba(0, 100, 220, 0.35);
+    animation: buttonShine 4s linear infinite;
+}
+
+.rm-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.07) 0%, transparent 55%);
+    pointer-events: none;
+    border-radius: 4px;
+}
+
+.rm-btn:hover {
+    box-shadow: 0 4px 28px rgba(0, 160, 255, 0.55), 0 0 18px rgba(240, 192, 64, 0.18);
+}
+
+.rm-btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 10px rgba(0, 100, 220, 0.35);
+}
+
+.rm-btn-save {
+    display: block;
+    margin: 0 24px 16px;
+    padding: 12px 24px;
+    background: linear-gradient(
+        90deg,
+        #002a5c,
+        #0066bb,
+        #00b4ff,
+        #f0c040,
+        #00b4ff,
+        #0066bb,
+        #002a5c
+    );
+    background-size: 250% auto;
+    width: calc(100% - 48px);
+}
+
+/* ── Message ─────────────────────────────────────────── */
+.rm-msg {
+    font-size: 11px;
+    letter-spacing: 0.10em;
+    color: #f0c040;
+    padding: 0 24px 14px;
+    font-family: 'Cinzel', Georgia, serif;
+    text-shadow: 0 0 8px rgba(240, 192, 64, 0.40);
+    animation: msgSlide 0.3s ease both;
+}
+
+/* ── Table ───────────────────────────────────────────── */
+.rm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    font-family: 'Cinzel', Georgia, serif;
+    margin-top: 4px;
+}
+
+.rm-table thead tr {
+    background: rgba(0, 80, 180, 0.14);
+    border-top: 1px solid rgba(0, 140, 255, 0.18);
+    border-bottom: 1px solid rgba(0, 140, 255, 0.18);
+}
+
+.rm-table th {
+    padding: 10px 24px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.20em;
+    text-transform: uppercase;
+    color: rgba(100, 180, 255, 0.70);
+    text-align: left;
+}
+
+.rm-table td {
+    padding: 10px 24px;
+    color: rgba(180, 220, 255, 0.80);
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(0, 120, 255, 0.08);
+    transition: background 0.2s;
+}
+
+.rm-table tbody tr:hover td {
+    background: rgba(0, 120, 255, 0.07);
+    color: #d8f0ff;
+}
+
+.rm-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ── Checklist ───────────────────────────────────────── */
+.rm-checklist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 24px 18px;
+}
+
+.rm-check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: rgba(0, 80, 180, 0.10);
+    border: 1px solid rgba(0, 140, 255, 0.18);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: rgba(140, 200, 255, 0.70);
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+    user-select: none;
+}
+
+.rm-check-item:hover {
+    background: rgba(0, 120, 255, 0.16);
+    border-color: rgba(0, 180, 255, 0.40);
+    color: #c8e8ff;
+}
+
+.rm-check-item input[type='checkbox'] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border: 1px solid rgba(0, 160, 255, 0.40);
+    border-radius: 3px;
+    background: rgba(0, 60, 140, 0.25);
+    cursor: pointer;
+    position: relative;
+    flex-shrink: 0;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.rm-check-item input[type='checkbox']:checked {
+    background: linear-gradient(135deg, #0077cc, #00b4ff);
+    border-color: #00b4ff;
+    animation: checkPop 0.25s ease;
+}
+
+.rm-check-item input[type='checkbox']:checked::after {
+    content: '';
+    position: absolute;
+    left: 3px;
+    top: 1px;
+    width: 6px;
+    height: 9px;
+    border-right: 2px solid #fff;
+    border-bottom: 2px solid #fff;
+    transform: rotate(35deg);
+}
+
+.rm-check-item:has(input:checked) {
+    background: rgba(0, 120, 255, 0.18);
+    border-color: rgba(0, 180, 255, 0.45);
+    color: #f0c040;
+    text-shadow: 0 0 8px rgba(240, 192, 64, 0.30);
+}
